@@ -185,7 +185,7 @@ window.addEventListener("scroll", () => {
 window.addEventListener("resize", syncNavHighlight);
 if ("ResizeObserver" in window) new ResizeObserver(syncNavHighlight).observe(document.querySelector(".site-header"));
 
-const pageVersion = "20261103-4";
+const pageVersion = "20261121-1";
 const storageKey = "homepage-language";
 const profileCache = new Map();
 let languageRequest = 0;

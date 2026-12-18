@@ -115,10 +115,6 @@
       "title": "Projects",
       "items": [
         {
-          "title": "Student Research Training (SRT)",
-          "text": "Contributed to a robotic system for multimodal collaborative perception and concurrent task execution. Gained experience with robot system operation and the research process from initial design to deployment on physical robots."
-        },
-        {
           "title": "ATEC 2026 — Team Qinglan",
           "text": "I represented Tsinghua University on Team Qinglan and helped develop and debug our quadruped robot’s object recognition and navigation systems. I validated both in simulation. In the final, our robot completed multiple tasks autonomously on a mountain course.",
           "reportLabel": "CUHK announcement",

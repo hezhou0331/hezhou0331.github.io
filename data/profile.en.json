@@ -112,7 +112,7 @@
       "items": [
         {
           "title": "ATEC 2026 — Team Qinglan",
-          "text": "I represented Tsinghua University on Team Qinglan and helped develop and debug our quadruped robot’s object recognition and navigation systems. I validated both in simulation. In the final, our robot completed multiple tasks autonomously on a mountain course.",
+          "text": "I represented Tsinghua University on Team Qinglan and helped develop, debug and validate our quadruped robot’s object recognition and navigation systems. In the final, our robot completed multiple tasks autonomously on a mountain course.",
           "reportLabel": "CUHK announcement",
           "reportUrl": "https://www.cpr.cuhk.edu.hk/en/press/cuhks-atec2026-ai-and-robotics-real-world-extreme-challenge-concludes/"
         }

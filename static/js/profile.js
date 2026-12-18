@@ -190,7 +190,7 @@ function syncNavHighlight() {
 }
 window.addEventListener("scroll", () => {
   if (navFrame) return;
-  navFrame = requestAnimationFrame(() => { navFrame = 0; updateNavHighlight(); });
+  navFrame = requestAnimationFrame(() => { navFrame = 0; updateNavHighlight(); updateProgress(); });
 }, { passive: true });
 window.addEventListener("resize", syncNavHighlight);
 if ("ResizeObserver" in window) new ResizeObserver(syncNavHighlight).observe(document.querySelector(".site-header"));
@@ -282,7 +282,85 @@ function moveUnderline(previous, current) {
   ], { pseudoElement: "::after", duration: 230, easing: "ease-out" });
 }
 
-const pageVersion = "20261218-6";
+const header = document.querySelector(".site-header");
+const stats = document.querySelector("[data-stats]");
+const revealed = new Set();
+let scrollObserver;
+let countFrame;
+
+function updateProgress() {
+  const extent = document.documentElement.scrollHeight - innerHeight;
+  const ratio = extent > 0 ? Math.min(1, Math.max(0, scrollY / extent)) : 0;
+  header.style.setProperty("--progress", ratio);
+}
+
+function finishCounters() {
+  cancelAnimationFrame(countFrame);
+  stats.querySelectorAll(".count-preview").forEach(node => node.remove());
+}
+
+function countStats() {
+  if (!CSS.supports("selector(:has(*))")) return;
+  const counters = [];
+  for (const value of stats.querySelectorAll(".stat-value")) {
+    const end = Number(value.textContent);
+    const decimals = value.textContent.split(".")[1]?.length || 0;
+    const total = value.nextElementSibling?.textContent.match(/\/\s*(\d+)\s*$/);
+    const start = decimals ? 0 : Number(total?.[1]);
+    if (!Number.isFinite(start) || !Number.isFinite(end)) continue;
+    const display = createElement("span", "count-preview", start.toFixed(decimals));
+    display.setAttribute("aria-hidden", "true");
+    value.append(display);
+    counters.push({ start, end, decimals, display });
+  }
+  const begin = performance.now();
+  function tick(now) {
+    const t = Math.max(0, (now - begin) / 1050);
+    if (t >= 1) return finishCounters();
+    for (const { start, end, decimals, display } of counters) {
+      display.textContent = (end + (start - end) * (1 - t) ** 2.5).toFixed(decimals);
+    }
+    countFrame = requestAnimationFrame(tick);
+  }
+  countFrame = requestAnimationFrame(tick);
+}
+
+function watchSections() {
+  scrollObserver?.disconnect();
+  finishCounters();
+  updateProgress();
+  if (reducedMotion.matches || !window.IntersectionObserver || !Element.prototype.animate) return;
+  scrollObserver = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting, intersectionRatio } of entries) {
+      if (!isIntersecting || revealed.has(target)) continue;
+      if (target === stats && intersectionRatio < .98) continue;
+      revealed.add(target);
+      scrollObserver.unobserve(target);
+      if (target === stats) {
+        countStats();
+        continue;
+      }
+      const heading = target.querySelector("h2");
+      if (heading.getBoundingClientRect().bottom < header.offsetHeight) continue;
+      if (target.id !== "about") {
+        playEffect(target, [
+          { opacity: .28, transform: "translateY(10px)" },
+          { opacity: 1, transform: "none" }
+        ], { duration: 440, easing: "cubic-bezier(.22,.75,.25,1)" });
+      }
+      playEffect(heading, [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }],
+        { pseudoElement: "::after", duration: 600, easing: "cubic-bezier(.22,.75,.25,1)" });
+    }
+  }, { threshold: [0, .98], rootMargin: "0px 0px -24px 0px" });
+  for (const node of [...navSections, stats]) {
+    if (!revealed.has(node)) scrollObserver.observe(node);
+  }
+}
+reducedMotion.addEventListener("change", watchSections);
+window.addEventListener("resize", updateProgress);
+if (window.ResizeObserver) new ResizeObserver(updateProgress).observe(document.body);
+
+const pageVersion = "20261218-7";
 const storageKey = "homepage-language";
 const profileCache = new Map();
 let languageRequest = 0;
@@ -312,6 +390,7 @@ async function setLanguage(language, updateUrl = false) {
     if (request !== languageRequest) return;
     renderProfile(data, language);
     revealProfile();
+    watchSections();
     try { localStorage.setItem(storageKey, language); } catch { /* Storage may be disabled. */ }
     if (updateUrl) {
       const url = new URL(window.location.href);

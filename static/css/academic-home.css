@@ -161,3 +161,34 @@ html[lang="zh-CN"] h2 { font-weight: 600; letter-spacing: .01em; }
 
 [data-profile-name] { position: relative; }
 .typing-caret { position: absolute; left: 0; top: .14em; width: 2px; height: .95em; background: var(--accent); pointer-events: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-header::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 2px;
+    pointer-events: none;
+    background: var(--accent);
+    transform-origin: left;
+    transform: scaleX(var(--progress, 0));
+  }
+  h2::after { transform-origin: left; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .avatar { transition: transform .32s ease, box-shadow .32s ease; }
+  .avatar:hover {
+    transform: scale(1.04);
+    box-shadow: 0 0 0 1px var(--line-strong), 0 10px 28px rgba(46, 32, 54, .16);
+  }
+}
+.stat-value { position: relative; }
+.stat-value:has(.count-preview) { color: transparent; }
+.count-preview {
+  position: absolute;
+  right: 0;
+  top: 0;
+  color: var(--accent);
+  user-select: none;
+  pointer-events: none;
+}

@@ -27,6 +27,10 @@
   ],
   "news": [
     {
+      "date": "2026.12",
+      "text": "Our team, Qinglan, won the ATEC 2026 AI and Robotics Real-World Extreme Challenge in Hong Kong."
+    },
+    {
       "date": "2026.09",
       "text": "Completed a foundation model internship at DISCOVER Robotics, working on world action models augmented with motion representations."
     },
@@ -51,6 +55,12 @@
     "Campus roles: Head of the Social Practice and Volunteering Group, Department of Automation; class president of the department's Tongban class; member of the Hardware Division of the department's Student Association for Science and Technology"
   ],
   "awards": [
+    {
+      "title": "ATEC 2026 — Champion",
+      "description": "Team Qinglan placed first among 20 teams in the global final.",
+      "year": "2026",
+      "icon": "award"
+    },
     {
       "title": "National Scholarship",
       "description": "Undergraduate National Scholarship, China",
@@ -109,8 +119,10 @@
           "text": "Contributed to a robotic system for multimodal collaborative perception and concurrent task execution. Gained experience with robot system operation and the research process from initial design to deployment on physical robots."
         },
         {
-          "title": "ATEC 2026",
-          "text": "Contributed to robot visual recognition and navigation, including functional debugging and simulation validation."
+          "title": "ATEC 2026 — Team Qinglan",
+          "text": "I represented Tsinghua University on Team Qinglan and helped develop and debug our quadruped robot’s object recognition and navigation systems. I validated both in simulation. In the final, our robot completed multiple tasks autonomously on a mountain course.",
+          "reportLabel": "CUHK announcement",
+          "reportUrl": "https://www.cpr.cuhk.edu.hk/en/press/cuhks-atec2026-ai-and-robotics-real-world-extreme-challenge-concludes/"
         }
       ]
     }

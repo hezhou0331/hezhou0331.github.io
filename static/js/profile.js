@@ -135,7 +135,13 @@ function renderProfile(data, language) {
           if (parts.role) row.append(createElement("p", "entry-role", parts.role));
           row.append(createElement("p", "entry-text", entry.text));
         } else {
-          row.append(createElement("h3", "", entry.title), createElement("p", "", entry.text));
+          const description = createElement("p", "", entry.text);
+          if (entry.reportLabel && entry.reportUrl?.startsWith("https://")) {
+            const report = createElement("a", "", entry.reportLabel);
+            report.href = entry.reportUrl;
+            description.append(" ", report);
+          }
+          row.append(createElement("h3", "", entry.title), description);
         }
         return row;
       }));
@@ -185,7 +191,7 @@ window.addEventListener("scroll", () => {
 window.addEventListener("resize", syncNavHighlight);
 if ("ResizeObserver" in window) new ResizeObserver(syncNavHighlight).observe(document.querySelector(".site-header"));
 
-const pageVersion = "20261121-1";
+const pageVersion = "20261218-1";
 const storageKey = "homepage-language";
 const profileCache = new Map();
 let languageRequest = 0;
